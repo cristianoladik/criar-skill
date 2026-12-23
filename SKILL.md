@@ -1,0 +1,77 @@
+---
+name: criar-skill
+description: Cria ou melhora uma skill (e, quando precisa, um time de agentes) do jeito simples - entende o pedido, confere se já existe, escreve começando pelo que NÃO fazer, testa e registra. Use ao pedir "cria uma skill", "transforma isso numa skill", "melhora essa skill", "ensina você a fazer isso sempre" ou "monta um time de agentes".
+---
+
+# Criar Skill
+
+Skill é um passo a passo guardado, que a IA lê quando o assunto aparece. Responda no idioma de quem está usando, em palavras simples.
+
+## O que NÃO fazer (ler antes de começar)
+
+- Não crie antes de procurar: skill repetida confunde a IA. Se já existe uma parecida, melhore essa.
+- Não escreva nada sem mostrar o plano e receber o OK.
+- Não faça uma descrição vaga: é por ela que a IA decide usar a skill.
+- Não faça um arquivão: o `SKILL.md` fica curto, e o detalhe vai para `references/`.
+- Não invente regra "por garantia": cada linha precisa vir do pedido ou de um erro real.
+- Não coloque senha, chave, telefone ou dado de cliente dentro da skill.
+- Não regrave uma skill inteira para mudar um trecho: releia e mude só o trecho.
+- Não diga que funciona sem testar.
+- Não monte um time de agentes quando uma skill só resolve: cada agente custa tempo e dinheiro.
+
+## 1. Entender
+
+Pergunte só o que não der para descobrir sozinho:
+
+1. O que a skill faz e qual é o resultado pronto?
+2. Com que palavras a pessoa vai pedir?
+3. O que já deu errado fazendo isso?
+
+Se o trabalho acabou de ser feito na conversa, tire as respostas dela: os passos que funcionaram, os erros e as correções que a pessoa fez.
+
+## 2. Procurar e planejar
+
+1. Procure nas skills existentes e nos programas já prontos.
+2. Mostre o plano: nome (minúsculas e hífens), quando usar, passos e arquivos.
+3. Espere o OK.
+
+## 3. Escrever
+
+```
+.claude/skills/<nome>/
+  SKILL.md       obrigatório, curto
+  references/    detalhes, lidos só quando precisar
+  scripts/       o que é repetitivo vira programa
+```
+
+O `SKILL.md`, nesta ordem:
+
+1. Cabeçalho com `name` e `description`. A descrição diz o que faz e traz as frases de quem pede.
+2. `O que NÃO fazer`, com o motivo de cada item em uma linha.
+3. Passos numerados, cada um com uma ação.
+4. Como conferir que ficou pronto.
+5. O que responder no final.
+
+Escreva ordens diretas e explique o porquê quando não for óbvio.
+
+## 4. Testar
+
+1. Invente 3 pedidos: um comum, um mal explicado e um que NÃO deve usar a skill.
+2. Rode numa conversa nova (ou com um ajudante que não viu esta).
+3. Corrija o que falhou e repita. Diga o que não foi testado.
+
+## 5. Quando precisa de um time
+
+Só quando o trabalho tem partes que rodam sozinhas, ou precisa de um revisor que não escreveu o texto.
+
+- Cada agente tem um papel, o que recebe, o que devolve e o que não pode fazer.
+- Um coordenador distribui e confere.
+- Use o modelo mais barato que faz bem cada parte.
+- Ações que publicam, apagam ou gastam sempre passam pela pessoa.
+
+Guarde cada agente em `.claude/agents/<nome>.md`.
+
+## 6. Registrar e melhorar
+
+- Entregue o caminho da skill, a frase para chamar e o que foi testado.
+- Cada erro novo vira uma linha em `O que NÃO fazer`.
