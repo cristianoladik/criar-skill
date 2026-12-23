@@ -1,6 +1,6 @@
 ---
 name: criar-skill
-description: Cria ou melhora uma skill (e, quando precisa, um time de agentes) do jeito simples - entende o pedido, confere se já existe, escreve começando pelo que NÃO fazer, testa e registra. Use ao pedir "cria uma skill", "transforma isso numa skill", "melhora essa skill", "ensina você a fazer isso sempre" ou "monta um time de agentes".
+description: Cria ou melhora uma skill (e, quando precisa, um time de agentes) do jeito simples - entende o pedido, confere se já existe, escreve começando pelo que NÃO fazer, testa e registra. Use ao pedir "cria uma skill", "transforma isso numa skill", "melhora essa skill" ou "monta um time de agentes".
 ---
 
 # Criar Skill
@@ -17,6 +17,7 @@ Skill é um passo a passo guardado, que a IA lê quando o assunto aparece. Respo
 - Não coloque senha, chave, telefone ou dado de cliente dentro da skill.
 - Não regrave uma skill inteira para mudar um trecho: releia e mude só o trecho.
 - Não diga que funciona sem testar.
+- Não deixe o teste agir de verdade: nada é enviado, publicado, apagado ou gasto.
 - Não monte um time de agentes quando uma skill só resolve: cada agente custa tempo e dinheiro.
 
 ## 1. Entender
@@ -33,8 +34,8 @@ Se o trabalho acabou de ser feito na conversa, tire as respostas dela: os passos
 
 Antes de criar, procure nos três lugares, nesta ordem:
 
-1. **Skills:** as do projeto e as do usuário (`.claude/skills` e `~/.claude/skills`). Leia o nome e a descrição; na dúvida, abra a skill.
-2. **Robôs e programas prontos:** o catálogo, se houver (ex.: `CATALOGO-ROBOS.md`), e a pasta onde os programas moram.
+1. **Skills:** as do projeto, as do usuário (`.claude/skills` e `~/.claude/skills`) e as de plugins instalados. Leia o nome e a descrição; na dúvida, abra a skill.
+2. **Programas e automações prontos:** o catálogo, se houver, e a pasta onde eles moram.
 3. **Agentes:** `.claude/agents` e o catálogo de agentes, se houver.
 
 Depois:
@@ -45,6 +46,8 @@ Depois:
 
 ## 3. Escrever
 
+Pergunte se a skill é só deste projeto (`.claude/skills`) ou para todos (`~/.claude/skills`).
+
 ```
 .claude/skills/<nome>/
   SKILL.md       obrigatório, curto
@@ -54,7 +57,7 @@ Depois:
 
 O `SKILL.md`, nesta ordem:
 
-1. Cabeçalho com `name` e `description`. A descrição diz o que faz e traz as frases de quem pede.
+1. Cabeçalho com `name` e `description`. A descrição diz o que faz e traz as frases de quem pede. Se ela tiver `: ` (dois pontos e espaço), ponha a descrição inteira entre aspas simples, senão o cabeçalho quebra.
 2. `O que NÃO fazer`, com o motivo de cada item em uma linha.
 3. Passos numerados, cada um com uma ação.
 4. Como conferir que ficou pronto.
@@ -77,7 +80,19 @@ Só quando o trabalho tem partes que rodam sozinhas, ou precisa de um revisor qu
 - Use o modelo mais barato que faz bem cada parte.
 - Ações que publicam, apagam ou gastam sempre passam pela pessoa.
 
-Guarde cada agente em `.claude/agents/<nome>.md`.
+Guarde cada agente em `.claude/agents/<nome>.md`. Todo arquivo de agente começa com o cabeçalho; sem ele o agente não carrega:
+
+```
+---
+name: revisor
+description: Revisa o texto antes de entregar. Use depois de escrever.
+tools: Read, Grep, Glob
+model: sonnet
+---
+Você é o revisor. O que recebe, o que devolve e o que não pode fazer.
+```
+
+`name` usa minúsculas e hífens. `tools` e `model` são opcionais. Teste se o agente aparece numa conversa nova.
 
 ## 6. Registrar e melhorar
 

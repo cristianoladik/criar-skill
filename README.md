@@ -2,14 +2,17 @@
 
 Skill para o Claude Code: cria ou melhora skills do jeito simples, começando pelo que NÃO fazer, com teste no final.
 
+## O que você precisa
+
+O [Claude Code](https://claude.com/claude-code), com a sua conta. Não precisa ter o GitHub instalado.
+
 ## Instalar
 
-Baixe este repositório e copie o arquivo `SKILL.md` para:
-
-- Windows: `C:\Users\SEU-USUARIO\.claude\skills\criar-skill\SKILL.md`
-- Mac e Linux: `~/.claude/skills/criar-skill/SKILL.md`
-
-Depois abra uma conversa nova e peça: "cria uma skill".
+1. Nesta página, clique em **Code** > **Download ZIP** e extraia o arquivo.
+2. Crie a pasta abaixo, se ela não existir, e copie o `SKILL.md` para dentro:
+   - Windows: `C:\Users\SEU-USUARIO\.claude\skills\criar-skill\`
+   - Mac e Linux: `~/.claude/skills/criar-skill/`
+3. Abra uma conversa nova e peça: "cria uma skill para responder orçamentos".
 
 ## Atualizar
 
