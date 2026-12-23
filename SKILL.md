@@ -31,7 +31,15 @@ Se o trabalho acabou de ser feito na conversa, tire as respostas dela: os passos
 
 ## 2. Procurar e planejar
 
-1. Procure nas skills existentes e nos programas já prontos.
+Antes de criar, procure nos três lugares, nesta ordem:
+
+1. **Skills:** as do projeto e as do usuário (`.claude/skills` e `~/.claude/skills`). Leia o nome e a descrição; na dúvida, abra a skill.
+2. **Robôs e programas prontos:** o catálogo, se houver (ex.: `CATALOGO-ROBOS.md`), e a pasta onde os programas moram.
+3. **Agentes:** `.claude/agents` e o catálogo de agentes, se houver.
+
+Depois:
+
+1. Diga o que achou e onde procurou. Se algo já serve, use, ajuste ou conserte o que existe, sem fazer um paralelo. Só crie se nada servir.
 2. Mostre o plano: nome (minúsculas e hífens), quando usar, passos e arquivos.
 3. Espere o OK.
 
