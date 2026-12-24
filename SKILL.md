@@ -9,6 +9,7 @@ Skill é um passo a passo guardado, que a IA lê quando o assunto aparece. Respo
 
 ## O que NÃO fazer (ler antes de começar)
 
+- **Nome fora do padrão:** toda skill se chama `palavras-com-tracinho-skill`: minúsculas, sem acento e terminando em `-skill`, na pasta e no repositório.
 - Não crie antes de procurar: skill repetida confunde a IA. Se já existe uma parecida, melhore essa.
 - Não escreva nada sem mostrar o plano e receber o OK.
 - Não faça uma descrição vaga: é por ela que a IA decide usar a skill.
