@@ -14,7 +14,7 @@ O [Claude Code](https://claude.com/claude-code), com a sua conta. Não precisa t
    - Mac e Linux: `~/.claude/skills/criar-skill/`
 3. Abra uma conversa nova e peça: "cria uma skill para responder orçamentos".
 
-Ou peça ao Claude Code: "instale em ~/.claude/skills/criar-skill/ a skill deste repositório (só o SKILL.md)". Depois abra uma conversa nova para testar.
+Ou peça ao Claude Code: "instale em ~/.claude/skills/criar-skill/ a skill de https://github.com/cristianoladik/criar-skill (só o SKILL.md)". Depois abra uma conversa nova para testar.
 
 ## Atualizar
 
